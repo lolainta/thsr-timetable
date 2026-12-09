@@ -51,6 +51,8 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      # ponytail: fixed wait for the artifact list API to catch up; split into build/deploy jobs if this still races
+      - run: sleep 10
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
